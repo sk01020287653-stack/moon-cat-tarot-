@@ -1,0 +1,549 @@
+MOON CAT TAROT ANDROID PROJECT
+This text file contains the source files and their paths.
+Each FILE heading shows the intended path in the project.
+
+==================== FILE: README_KO.txt ====================
+MOON CAT TAROT 안드로이드 프로젝트
+
+이 폴더의 모든 파일과 숨김 폴더 .github을 GitHub 저장소의 최상위(root)에 업로드하세요.
+업로드 후 Actions 탭에서 Build MOON CAT TAROT APK 워크플로가 실행됩니다.
+완료되면 실행 기록의 Artifacts에서 MOON-CAT-TAROT-APK를 내려받을 수 있습니다.
+
+중요: 기존 HTML의 AI 연결은 기존 Cloudflare Worker 주소를 사용합니다. API 키는 HTML이나 GitHub에 넣지 않습니다.
+
+
+==================== FILE: package.json ====================
+{
+  "name": "moon-cat-tarot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MOON CAT TAROT Android app",
+  "scripts": {
+    "build": "echo Static app assets ready"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
+
+
+==================== FILE: capacitor.config.json ====================
+{
+  "appId": "com.mooncattarot.app",
+  "appName": "MOON CAT TAROT",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
+
+
+==================== FILE: www/index.html ====================
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOON CAT TAROT</title>
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e8e8e8;--paper:#fff;--soft:#f7f7f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header{padding:25px 7vw 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:13px;letter-spacing:4px;font-weight:800}.sublogo{font-size:10px;letter-spacing:2px;color:#888;margin-top:5px}
+main{max-width:980px;margin:0 auto;padding:54px 22px 90px}
+.hero{text-align:center;margin:8px auto 46px}.eyebrow{font-size:10px;letter-spacing:3px;color:#888}.hero h1{font-size:clamp(34px,7vw,58px);letter-spacing:-2px;margin:15px 0 12px;font-weight:750}.hero p{color:#777;font-size:14px;line-height:1.8;margin:0}
+.panel{max-width:650px;margin:auto}.fieldlabel{font-size:12px;font-weight:700;display:block;margin:0 0 11px}
+textarea{width:100%;height:105px;border:1px solid #ddd;border-radius:4px;padding:15px;font:14px inherit;resize:vertical;outline:none}textarea:focus{border-color:#555}
+.hint{font-size:11px;color:#999;margin:8px 0 24px}.btn{border:0;background:#171717;color:white;padding:15px 28px;font-size:12px;letter-spacing:1px;cursor:pointer;border-radius:2px}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.secondary{background:white;color:#222;border:1px solid #ddd}
+.actions{text-align:center;margin-top:10px}.spread{margin:38px auto 0;display:none}.spreadtop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:22px}.spreadtop strong{font-size:13px}.spreadtop span{font-size:11px;color:#999}
+.picks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0 22px}.pick{width:74px;height:104px;border:1px solid #ddd;background:#fff;border-radius:5px;display:grid;place-items:center;font-size:20px;cursor:pointer;color:#aaa}.pick.selected{border:2px solid #111;color:#111;background:#fafafa}.pick small{font-size:9px;display:block;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}.tarot{border:1px solid #e5e5e5;border-radius:5px;padding:13px 13px 17px;text-align:center;background:#fff;min-width:0}.cardface{height:205px;background:#fff;border:1px solid #eee;display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden}.cat{width:145px;height:175px}.reversed .cat{transform:rotate(180deg)}.position{font-size:10px;letter-spacing:1px;color:#999}.cardname{font-size:15px;font-weight:700;margin:7px 0}.orientation{font-size:10px;color:#777}.meaning{font-size:12px;line-height:1.7;color:#555;text-align:left;margin-top:12px}
+.reading{margin-top:25px;padding:clamp(18px,4vw,30px);background:#fafaf9;border:1px solid #ededeb;border-radius:5px}.reading h3{font-size:15px;margin:0 0 13px}.reading p{font-size:13px;line-height:1.95;color:#444;margin:0 0 12px}.reading p:last-child{margin-bottom:0}.reading .section{padding:20px 0;border-top:1px solid #e7e7e5}.reading .section:first-child{border-top:0;padding-top:0}.reading .kicker{font-size:10px;letter-spacing:2px;color:#999;margin-bottom:8px}.reading .lead{font-size:15px;line-height:1.9;color:#222}.reading .detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.reading .detailbox{background:white;border:1px solid #eee;padding:14px;border-radius:4px}.reading .detailbox b{display:block;font-size:12px;margin-bottom:7px}.reading .detailbox span{font-size:12px;line-height:1.8;color:#555}.reading .advice{padding:15px;background:#fff;border-left:2px solid #222;font-size:13px;line-height:1.9}.reading .disclaimer{font-size:11px;color:#888}.reading .copyline{display:flex;justify-content:flex-end;margin-top:14px}@media(max-width:600px){.reading .detailgrid{grid-template-columns:1fr}}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#aaa;font-size:10px;letter-spacing:1px}
+.hidden{display:none!important}
+.head-tools{display:flex;align-items:center;gap:14px}.music-toggle{border:1px solid #d8d5d0;background:#fff;color:#655f58;padding:8px 11px;font:14px "Nanum Pen Script","Gowun Dodum",cursive;cursor:pointer}.music-toggle[aria-pressed="true"]{background:#f1f0ed;border-color:#aaa49b;color:#403b35}.screen{display:none}.screen.active{display:block}.screen-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pick{width:64px;height:92px;border:1px solid #cfcfcf;background:linear-gradient(135deg,#fff 0%,#f4f4f2 100%);color:#777;border-radius:3px;font-family:'Nanum Pen Script',cursive;font-size:24px;box-shadow:2px 2px 0 #e4e4e1}.pick.selected{border:2px solid #514b46;background:#f2f1ee;color:#37322e;box-shadow:2px 2px 0 #d2d0ca}
+@media(max-width:600px){.pick{width:54px;height:78px;font-size:20px}}
+@media(max-width:600px){header{padding:18px 5vw}.head-tools{gap:8px}.music-toggle{padding:7px 8px;font-size:13px}.sublogo{letter-spacing:1px}main{padding-top:38px}.cards{gap:8px}.tarot{padding:8px}.cardface{height:150px}.cat{width:110px;height:135px}.cardname{font-size:12px}.meaning{font-size:11px}.hero{margin-bottom:35px}}
+
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap');
+:root{--ink:#50463d;--muted:#978878;--line:#ded2bf;--paper:#fff;--soft:#fff}
+body{background:#fff;color:#50463d;font-family:'Gowun Dodum',sans-serif}
+.logo,.hero h1,.hero h2,h1,h2,h3,.spreadtop strong,.cardname,.reading h3{font-family:'Noto Serif KR','Gowun Dodum',serif;font-weight:500}
+.logo{font-size:25px;letter-spacing:1px}.hero h1{font-size:clamp(42px,7vw,64px);letter-spacing:-1px}
+.hero p,.meaning,.reading p,.reading li,.hint,textarea,.fieldlabel{font-family:'Gowun Dodum',sans-serif}
+textarea,.pick,.tarot,.cardface,.reading{border-radius:2px}
+textarea{background:#fffdf8;border-color:#dfd3c1}
+.btn{background:#766858;color:#fffaf2;border-radius:0;box-shadow:3px 3px 0 #d8c9b4}
+.btn.secondary{background:#fffdf8;color:#65594c;border-color:#d8cbb8;box-shadow:none}
+.tarot{background:#fffdf9;border-color:#e2d7c7;box-shadow:2px 3px 0 #e7ddce}
+.cardface{border-color:#eee5d8}
+.reading{background:#fff;border-color:#e0d4c2}
+.cat{width:145px;height:175px;filter:contrast(1.08)}
+
+.followup{margin:24px 0 0;padding:20px;background:#fffdf8;border:1px solid #e0d4c2}
+.followup h3{margin:0 0 8px;font-size:22px;font-family:'Noto Serif KR','Gowun Dodum',serif;font-weight:500}
+.followup p{font-size:12px;line-height:1.8;color:#887b6c;margin:0 0 14px}
+.followup textarea{height:82px;margin-bottom:10px}
+.followup-entry{margin-top:16px;padding:16px;background:#fff;border:1px solid #eee5d8}
+.followup-entry .followup-q{font-size:13px;font-weight:700;margin-bottom:10px;color:#50463d}
+.followup-entry .followup-card{font-size:13px;line-height:1.9;color:#65594c}
+.followup-entry .followup-card b{font-size:15px;color:#50463d}
+.followup-note{font-size:10px!important;color:#a09587!important;margin-top:10px!important}
+
+
+/* Handwritten moonlit journal: fine pen titles + playful doodle accents */
+.logo,.hero h1,.hero h2,h1,h2,.cardname,.reading h3{
+  font-family:'Nanum Pen Script','Gowun Dodum',cursive;
+  font-weight:400;
+}
+.logo{font-size:30px;letter-spacing:1px}
+.hero h1{font-size:clamp(50px,8vw,74px);letter-spacing:0}
+.spreadtop strong,.followup h3,.position,.orientation,.fieldlabel,.eyebrow,
+.sublogo,.hint,.followup-note{
+  font-family:'Gaegu','Gowun Dodum',cursive;
+}
+.spreadtop strong{font-size:23px;font-weight:400}
+.followup h3{font-size:27px;font-weight:400}
+.position,.orientation{font-size:15px}
+.fieldlabel{font-size:17px}
+.btn,.music-toggle,.pick{
+  font-family:'Gaegu','Gowun Dodum',cursive;
+}
+.btn{font-size:17px;letter-spacing:0}
+.music-toggle{font-size:18px}
+.pick{font-size:27px}
+textarea,.meaning,.reading p,.followup p,.followup-entry .followup-q,
+.followup-entry .followup-card{font-family:'Gowun Dodum',sans-serif}
+
+</style>
+</head>
+<body>
+<header><div><div class="logo">MOON CAT TAROT</div><div class="sublogo">A LITTLE GUIDE FOR YOUR NIGHT</div></div><div class="head-tools"><div style="font-size:11px;color:#999">78 CARDS</div><button type="button" id="musicToggle" class="music-toggle" aria-pressed="false">♫ 음악 켜기</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">TAKE A BREATH · THINK OF YOUR QUESTION</div><h1>오늘의 타로</h1><p>마음속에 질문을 떠올리고 카드를 골라봐.<br>정답을 정해주는 대신, 지금의 마음을 들여다보는 시간이야.</p></section>
+<section class="panel">
+<div class="screen active" id="questionScreen">
+<label class="fieldlabel" for="question">어떤 게 궁금해?</label>
+<textarea id="question" placeholder="예: 그 사람과 앞으로 어떻게 될까?"></textarea>
+<div class="hint">질문은 구체적일수록 해석의 방향을 잡기 좋아. 예: "이번 면접에서 내가 보완할 점은 뭘까?"</div>
+<div class="actions"><button class="btn" id="shuffle">질문 적었어, 카드 고르러 가기 →</button></div>
+</div>
+<div class="screen" id="drawScreen">
+<section class="spread" id="spread">
+<div class="spreadtop"><strong>마음이 가는 카드 3장을 골라줘</strong><span>1 — 78 중 3장</span></div>
+<div class="picks" id="picks"></div>
+<div class="screen-actions">
+<button class="btn secondary" id="backToQuestion">← 질문으로 돌아가기</button>
+<button class="btn" id="reveal" disabled>카드 공개하기</button>
+</div>
+</section>
+</div>
+<div class="screen" id="resultScreen">
+<section id="result">
+<div class="spreadtop" style="margin-top:45px"><strong>너를 위한 카드</strong><span>THE READING</span></div>
+<div class="cards" id="cards"></div>
+<div class="reading" id="reading"></div>
+
+<div class="followup" id="followupBox">
+  <h3>조금 더 물어보고 싶다면</h3>
+  <p>방금 나온 세 장의 흐름은 유지하고, 남은 덱에서 아직 나오지 않은 카드 한 장을 새로 뽑아 추가 질문을 살펴볼게.</p>
+  <textarea id="followupQuestion" placeholder="예: 내가 먼저 연락하면 어떤 점을 생각해 봐야 할까?"></textarea>
+  <div class="actions"><button class="btn" type="button" id="askFollowup">이어서 질문하기 →</button></div>
+  <div id="followupHistory" aria-live="polite"></div>
+  <p class="followup-note">추가 질문은 앞선 카드의 맥락을 이어서 읽고, 이미 나온 카드는 다시 뽑지 않아. 새 리딩을 시작하면 덱을 다시 섞어.</p>
+</div>
+
+<div class="actions"><button class="btn secondary" id="again">처음부터 다시 타로 보기</button></div>
+</section>
+</div>
+</section>
+</main>
+<footer>MOON CAT TAROT · FOR REFLECTION, NOT CERTAINTY</footer>
+<script>
+const majors=[
+["바보","새로운 시작, 호기심, 자유","무모함, 준비 부족, 망설임"],
+["마법사","가능성, 집중력, 행동으로 옮김","자신감 부족, 계획만 많음, 능력의 낭비"],
+["여사제","직감, 관찰, 아직 드러나지 않은 마음","혼란, 비밀, 직감을 외면함"],
+["여황제","풍요, 애정, 성장, 편안함","과한 기대, 의존, 돌봄의 불균형"],
+["황제","안정, 책임감, 질서","통제, 고집, 경직됨"],
+["교황","조언, 약속, 전통적인 방식","틀에 갇힘, 형식적인 관계"],
+["연인","끌림, 선택, 마음의 교류","엇갈림, 선택의 어려움, 가치관 차이"],
+["전차","전진, 의지, 목표 달성","방향 상실, 조급함, 힘겨루기"],
+["힘","인내, 부드러운 용기, 자기 조절","자신감 저하, 감정 조절의 어려움"],
+["은둔자","혼자 생각할 시간, 성찰, 신중함","고립, 거리감, 지나친 고민"],
+["운명의 수레바퀴","전환점, 변화, 예상 밖의 흐름","변화에 대한 저항, 반복되는 패턴"],
+["정의","균형, 솔직함, 책임 있는 판단","불공정함, 편견, 책임 회피"],
+["매달린 사람","기다림, 관점의 변화, 잠시 멈춤","정체, 희생만 하는 상황, 미련"],
+["죽음","마무리와 변화, 낡은 흐름의 종료","변화를 거부함, 끝내지 못함"],
+["절제","조화, 천천히 맞춰감, 회복","불균형, 서두름, 조율의 어려움"],
+["악마","강한 집착, 유혹, 끊기 어려운 패턴","속박을 알아차림, 거리 두기 시작"],
+["탑","갑작스러운 깨달음, 기존 생각의 붕괴","변화를 미룸, 불안정함을 외면함"],
+["별","희망, 회복, 가능성을 믿음","기대 저하, 자신감 부족"],
+["달","불확실함, 숨은 감정, 상상과 현실","안개가 걷힘, 사실을 확인함"],
+["태양","기쁨, 솔직함, 긍정적인 진전","기대와 현실의 차이, 잠깐의 위축"],
+["심판","재평가, 다시 시작할 기회, 결론","과거에 묶임, 판단을 미룸"],
+["세계","완성, 성취, 한 단계의 마무리","마무리 부족, 마지막 단계의 지연"]
+];
+const suits=[
+["완드","열정과 행동",["새로운 의욕","빠른 소식","창의적인 시도","성장과 탐색","경쟁과 자신감","인정과 성취","버티는 힘","빠른 전개","잠시 멈춰 점검","성과와 책임","모험과 호기심","자신감 있는 표현","열정적인 도전","리더십과 활력"],["의욕 저하","성급한 행동","계획의 지연","성장 정체","경쟁심 과열","인정받지 못한 느낌","지침과 부담","방향 혼란","고집과 방어","성과에 대한 불안","무모함","과한 자기표현","준비 부족","독단적인 태도"]],
+["컵","감정과 관계",["새로운 감정","따뜻한 소식","즐거운 만남","권태와 무관심","아쉬움과 상실감","추억과 친근함","선택지와 환상","혼란스러운 마음","만족과 소원","함께하는 행복","감정적인 메시지","다정하고 섬세함","감수성과 직감","성숙한 애정"],["감정 표현의 어려움","오해가 생기는 소식","가벼운 관계","감정적 권태","후회에 머묾","과거에 갇힘","현실 회피","혼란에서 벗어남","만족하지 못함","관계의 불균형","감정 기복","과민함","감정에 휩쓸림","감정 억제"]],
+["소드","생각과 판단",["명확한 시작","결정과 돌파","마음의 거리","휴식과 회복","갈등과 긴장","도움과 전환","신중한 이동","제약과 답답함","걱정과 불안","끝맺음과 회복의 필요","빠른 판단","논리적인 태도","호기심과 관찰","결단력과 명료함"],["생각의 혼란","결정 미룸","상처에서 회복","휴식 부족","갈등의 여파","도움을 받아들임","회피와 망설임","제약에서 벗어남","불안이 잦아듦","최악의 걱정에서 벗어남","성급한 말","차가운 태도","성급한 판단","지나친 비판"]],
+["펜타클","현실과 일상",["작은 기회","꾸준한 시작","협력과 배움","안정과 소유","불안과 결핍감","나눔과 도움","시간을 들인 성장","꾸준한 노력","독립과 만족","안정적인 기반","현실적인 제안","성실함과 책임","실용적인 배움","신뢰와 풍요"],["기회를 놓침","준비 부족","협력의 어려움","소유욕과 정체","불안에 갇힘","주고받음의 불균형","결과가 늦어짐","비효율과 지침","독립성 부족","불안정한 기반","현실성 부족","책임 회피","집중력 부족","물질적인 집착"]]
+];
+const names=["에이스","2","3","4","5","6","7","8","9","10","시종","기사","여왕","왕"];
+const deck=majors.map((x,i)=>({name:x[0],up:x[1],rev:x[2]}));
+suits.forEach(s=>names.forEach((n,i)=>deck.push({name:s[0]+" "+n,up:s[2][i],rev:s[3][i],theme:s[1]})));
+let shuffled=[],selected=[],drawnCardIds=new Set(),followupCardIds=new Set(),lastReadingCards=[];
+const $=id=>document.getElementById(id);
+function shuffle(){shuffled=deck.map((c,i)=>({...c,id:i}));for(let i=shuffled.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}selected=[];drawnCardIds=new Set();followupCardIds=new Set();lastReadingCards=[];$("picks").innerHTML="";for(let i=1;i<=78;i++){const b=document.createElement("button");b.className="pick";b.innerHTML=`${i}<small>선택</small>`;b.onclick=()=>{if(selected.includes(i))selected=selected.filter(x=>x!==i);else if(selected.length<3)selected.push(i);renderPicks()};$("picks").appendChild(b)}renderPicks();$("spread").style.display="block";$("result").classList.add("hidden");}
+function renderPicks(){[...$("picks").children].forEach((b,i)=>{b.classList.toggle("selected",selected.includes(i+1));b.querySelector("small").textContent=selected.includes(i+1)?"선택됨":"선택"});$("reveal").disabled=selected.length!==3}
+function catSvg(index=0){
+ const poses=[
+ `<path d="M29 91 L20 47 L51 12 L78 61 L99 67 L119 10 L151 35 L145 88 L160 111 L145 139 L123 151 L131 177 L158 194 L148 207 L111 187 L91 166 L69 187 L34 208 L24 195 L53 165 L35 148 L20 124Z" fill="#090909"/>`,
+ `<path d="M30 94 L23 39 L57 13 L77 65 L100 59 L119 8 L151 29 L144 85 L159 116 L139 145 L111 157 L124 183 L153 193 L148 207 L104 190 L86 165 L62 184 L31 204 L20 190 L49 159 L30 142 L19 117Z" fill="#090909"/>`,
+ `<path d="M26 91 L16 49 L49 8 L79 63 L99 69 L125 14 L153 39 L146 91 L163 119 L139 145 L113 155 L127 179 L154 204 L139 211 L102 185 L86 163 L61 184 L28 202 L17 190 L48 157 L28 140 L17 117Z" fill="#090909"/>`,
+ `<path d="M32 91 L25 42 L54 11 L81 63 L103 66 L119 13 L154 32 L143 88 L161 112 L143 143 L117 155 L126 181 L157 197 L147 211 L106 188 L88 166 L64 185 L32 205 L19 194 L49 160 L29 143 L19 118Z" fill="#090909"/>`,
+ `<path d="M28 91 L18 43 L52 9 L78 65 L101 60 L122 9 L153 35 L145 88 L163 117 L141 145 L114 156 L130 182 L155 196 L146 209 L106 188 L86 166 L60 185 L29 205 L17 192 L48 160 L27 141 L17 115Z" fill="#090909"/>`
+ ];
+ const eyes=[
+ `<path d="M48 92 Q61 75 79 91 Q88 108 75 127 Q57 137 47 117Z" fill="#fffdf8"/><path d="M99 91 Q117 75 134 94 Q143 113 128 130 Q109 137 99 117Z" fill="#fffdf8"/>`,
+ `<path d="M46 94 Q61 75 79 92 Q89 111 73 128 Q54 135 46 116Z" fill="#fffdf8"/><path d="M101 90 Q120 75 136 97 Q143 117 126 132 Q107 137 100 116Z" fill="#fffdf8"/>`,
+ `<path d="M49 91 Q65 76 82 95 Q87 115 72 130 Q53 135 47 115Z" fill="#fffdf8"/><path d="M100 95 Q117 75 135 93 Q145 113 129 131 Q110 138 100 118Z" fill="#fffdf8"/>`
+ ];
+ const n=Math.abs(index||0);
+ return `<svg class="cat" viewBox="0 0 180 215" role="img" aria-label="삐뚤빼뚤하게 그린 검은 고양이"><g transform="rotate(${[-2,1,0,2,-1][n%5]} 90 110)">
+ ${poses[n%5]}${eyes[n%3]}
+ <ellipse cx="${64+(n%3)}" cy="${107+(n%2)}" rx="5.5" ry="12" fill="#090909" transform="rotate(7 64 107)"/>
+ <ellipse cx="${119-(n%2)}" cy="110" rx="5.5" ry="12" fill="#090909" transform="rotate(-8 119 110)"/>
+ <path d="M85 137 L91 141 L97 136 M91 141 L87 148 M91 141 L97 147" stroke="#fffdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+ <path d="M49 139 L22 135 M49 146 L23 151 M132 139 L159 132 M132 147 L159 153" stroke="#090909" stroke-width="2" fill="none" stroke-linecap="round"/>
+ </g></svg>`;
+}
+function koParticle(word,type){
+ const text=String(word||""); const last=text.charCodeAt(text.length-1);
+ const hasBatchim=last>=0xAC00&&last<=0xD7A3?(last-0xAC00)%28!==0:false;
+ return text+(type==="topic"?(hasBatchim?"은":"는"):type==="object"?(hasBatchim?"을":"를"):(hasBatchim?"과":"와"));
+}
+function questionKind(q){
+ const t=q.toLowerCase();
+ if(/연애|사랑|남친|여친|썸|짝사랑|재회|이별|연락|고백|속마음|상대|데이트|결혼/.test(t)) return 'love';
+ if(/직장|회사|취업|이직|업무|상사|동료|사업|면접|진로|공부|시험|학교|합격|지원|채용/.test(t)) return 'work';
+ if(/돈|금전|재물|투자|월급|수입|지출|경제|대출|계약금/.test(t)) return 'money';
+ if(/친구|가족|부모|인간관계|사람|갈등|화해|동료/.test(t)) return 'people';
+ return 'general';
+}
+function questionIntent(q){
+ const t=q.toLowerCase();
+ if(/왜|이유|원인|무슨 생각|속마음|마음일까|어떻게 느끼/.test(t)) return 'why';
+ if(/연락|먼저|다가가|고백|말해볼|물어볼|행동|어떻게 해야|어떡하/.test(t)) return 'action';
+ if(/언제|시기|기간|얼마나 걸/.test(t)) return 'timing';
+ if(/둘 중|어느 쪽|선택|A와 B|아니면|할까 말까/.test(t)) return 'choice';
+ if(/될까|가능할까|합격|성공|이뤄질|결과|어떻게 될/.test(t)) return 'outcome';
+ return 'open';
+}
+function domainLabel(kind){return ({love:'관계와 감정',work:'일·학업·진로',money:'돈과 현실적인 자원',people:'주변 사람들과의 관계',general:'지금 고민하는 주제'})[kind];}
+function intentLabel(intent){return ({why:'원인과 배경을 살피는 질문',action:'내가 취할 행동을 찾는 질문',timing:'시기와 진행 속도를 살피는 질문',choice:'선택지를 비교하는 질문',outcome:'가능한 결과와 변수를 살피는 질문',open:'상황 전체를 이해하려는 질문'})[intent];}
+function positionMeaning(i,kind,intent,c){
+ const key=c.meaning, suit=c.theme||'삶의 큰 흐름';
+ const first={
+  love:`관계의 출발점에서 ${koParticle(key,"topic")} 어떤 식으로 나타나는지 살펴봐. 실제로 확인된 대화나 행동과 네가 기대하거나 걱정하는 부분을 분리하면 현재 상황을 더 정확히 볼 수 있어.`,
+  work:`현재 일·학업의 조건에서 ${koParticle(key,"topic")} 핵심 단서야. 준비도, 요구 조건, 일정처럼 확인 가능한 요소 중 무엇과 연결되는지 구체적으로 짚어봐.`,
+  money:`현재 재정 상황에서는 ${koParticle(key,"topic")} 핵심 주제야. 실제 수입·지출·계약 조건과 막연한 기대를 나눠서 살펴보는 게 중요해.`,
+  people:`현재 관계에서 ${koParticle(key,"topic")} 어떤 장면에 드러났는지 돌아봐. 누가 무엇을 말하고 행동했는지 구체적인 사실부터 정리해 보는 카드야.`,
+  general:`질문의 출발점에서 ${koParticle(key,"topic")} 가장 먼저 눈에 띄어. 지금 상황을 만든 사건과 네가 그 사건에 부여한 의미를 구분해 보면 좋아.`};
+ const middle={
+  love:`겉으로 드러나지 않은 부분을 단정하기보다 ${koParticle(key,"object")} 통해 관계의 온도 차, 표현 방식, 기대의 차이를 점검해 봐. 이 카드만으로 상대의 속마음을 사실처럼 확정할 수는 없어.`,
+  work:`아직 확인되지 않은 변수는 ${koParticle(key,"topic")} 연결돼 있어. 평가 기준, 다른 지원자, 일정 변경, 필요한 역량처럼 네가 모르는 조건을 확인할 필요가 있어.`,
+  money:`놓치기 쉬운 변수는 ${koParticle(key,"topic")} 가리키는 부분이야. 숨은 비용, 조건 변경, 감당 가능한 손실, 장기적인 부담을 확인해 봐.`,
+  people:`관계의 이면에는 ${koParticle(key,"topic")} 관련된 관점 차이가 있을 수 있어. 추측으로 빈칸을 채우지 말고 직접 확인할 질문을 하나 정해 보는 게 좋아.`,
+  general:`상황을 복잡하게 만드는 변수로 ${koParticle(key,"object")} 읽을 수 있어. 아직 모르는 사실이 무엇인지, 확인하지 않은 채 결론 내린 부분은 없는지 살펴봐.`};
+ const last={
+  love:`앞으로는 ${koParticle(key,"object")} 기준으로 관계가 실제로 상호적인지 살펴봐. 말보다 반복되는 행동을 보고, 네가 원하는 관계의 조건도 분명히 해 두면 좋아.`,
+  work:`다음 단계에서는 ${koParticle(key,"object")} 현실적인 준비로 연결해 봐. 일정과 요구 조건을 확인하고, 결과가 어느 쪽이든 이어갈 대안을 마련하는 것이 도움이 돼.`,
+  money:`앞으로 ${koParticle(key,"object")} 관리하는 선택이 중요해. 큰 결정을 서두르지 말고 숫자와 조건을 확인한 뒤 감당할 수 있는 범위에서 움직여.`,
+  people:`다음에는 ${koParticle(key,"object")} 기준으로 대화의 방향을 정해 봐. 관계를 유지하는 것만큼 서로 존중하는 경계가 있는지도 중요해.`,
+  general:`앞으로는 ${koParticle(key,"object")} 행동의 기준으로 삼아 봐. 당장 통제할 수 있는 한 가지부터 실행하고, 결과를 확인하면서 다음 결정을 조정하면 돼.`};
+ const table=[first,middle,last];
+ return table[i][kind];
+}
+function questionSpecificPrompt(q,kind,intent){
+ const base=`네 질문은 ‘${q}’이고, ${domainLabel(kind)}에 관한 ${intentLabel(intent)}이야.`;
+ const endings={
+  why:'카드의 상징을 원인 후보로 읽되, 상대나 주변 사람의 생각을 사실처럼 단정하지 말고 확인할 근거를 함께 찾아봐.',
+  action:'결과를 기다리기만 하지 말고 네가 직접 선택할 수 있는 행동과 그 행동의 부담을 구체적으로 나눠서 봐.',
+  timing:'타로로 정확한 날짜를 확정할 수는 없어. 빠름·지연·준비 단계처럼 진행의 성격을 읽고, 실제 일정과 조건을 기준으로 판단해.',
+  choice:'한쪽을 무조건 정답으로 고르기보다 각 선택의 얻는 점, 감수할 점, 지금 확인해야 할 조건을 비교해.',
+  outcome:'결과를 확정적으로 예언하지 않고 가능성을 높이는 요소와 방해 변수를 나눠 읽어. 현실의 조건이 결과를 바꿀 수 있어.',
+  open:'질문에 담긴 핵심 고민을 중심으로 현재 상황, 놓친 변수, 다음 행동을 연결해서 읽어.'};
+ return `${base} ${endings[intent]}`;
+}
+function cardReadingText(q,c,i){
+ const kind=questionKind(q), intent=questionIntent(q), key=c.meaning;
+ const orientation=c.isReversed?'역방향':'정방향';
+ const state=c.isReversed?`역방향의 ${key}은(는) 이 주제가 막히거나 과하게 드러나거나 아직 정리되지 않았을 가능성을 비춰. 무조건 나쁜 결과라는 뜻은 아니야.`:`정방향의 ${key}은(는) 이 주제에서 활용할 수 있는 힘이나 움직임을 비춰. 아무것도 하지 않아도 성공한다는 보장은 아니야.`;
+ const role=positionMeaning(i,kind,intent,c);
+ const lens={
+  love:['관계가 실제로 어떻게 시작되고 이어져 왔는지 살펴봐.','상대의 속마음을 추측하기보다 말과 행동이 일치하는지 확인해.','네가 원하는 관계의 기준을 지키면서 다음 대화를 선택해.'],
+  work:['현재 준비와 조건 중 무엇이 강점인지 점검해.','평가 기준이나 일정처럼 네가 아직 모르는 변수를 확인해.','결과를 기다리는 동안 보완할 점과 대안을 준비해.'],
+  money:['현재 돈의 흐름과 계획을 숫자로 확인해.','숨은 비용이나 위험, 장기 부담을 점검해.','감당 가능한 한도를 정하고 서두르지 말고 결정해.'],
+  people:['실제로 오간 말과 행동을 기준으로 상황을 정리해.','서로 다르게 이해한 부분이 있는지 확인해.','대화하되 필요한 경계와 존중을 함께 지켜.'],
+  general:['지금 벌어진 일과 네 해석을 구분해 봐.','빠뜨린 정보나 다른 관점이 있는지 살펴봐.','통제할 수 있는 작은 행동부터 선택해.']};
+ return `${state} ${role} ${lens[kind][i]}`;
+}
+function practicalNextStep(q,cards){
+ const kind=questionKind(q),intent=questionIntent(q);
+ const actions={
+  love:{why:'상대의 마음을 추측으로 결론 내리지 말고, 최근의 말과 행동 중 반복된 사실을 세 가지 적어봐.',action:'먼저 연락하거나 대화하고 싶다면 부담 없는 한 문장으로 의사를 표현하고, 답을 재촉하지 않은 채 이후 행동을 지켜봐.',timing:'연락이나 관계의 시점을 단정하지 말고, 서로 연락 가능한 상황과 최근의 반응을 기준으로 속도를 조절해.',choice:'각 선택에서 네가 원하는 것과 감수하기 싫은 것을 적고, 한쪽만 노력해야 유지되는 선택은 아닌지 확인해.',outcome:'상대의 반응을 기다리는 동안 네 일상을 멈추지 말고, 관계에서 꼭 필요한 기준을 정해 둬.',open:'상대에게 확인할 사실과 네가 바라는 점을 구분해 짧게 정리해 봐.'},
+  work:{why:'결과에 영향을 줄 수 있는 조건을 준비도·요구 역량·일정·평가 기준으로 나눠 확인해.',action:'담당자에게 필요한 자료나 다음 절차를 확인하고, 오늘 보완할 수 있는 항목 하나를 끝내.',timing:'정확한 발표 시기를 점치기보다 공식 일정과 연락 경로를 확인하고 다른 기회도 함께 준비해.',choice:'각 선택의 성장 가능성뿐 아니라 급여·시간·안정성·업무 조건을 같은 기준으로 비교해.',outcome:'합격이나 성공을 확정할 수는 없어. 부족한 조건을 보완하고 결과가 늦어질 때의 대안도 마련해 둬.',open:'요구 조건과 현재 준비 상태를 대조해 부족한 부분을 우선순위대로 정리해.'},
+  money:{why:'돈이 묶이거나 새는 원인을 고정비·변동비·계약 조건으로 나눠 확인해.',action:'결제나 투자 전에 총비용, 수수료, 해지 조건, 감당 가능한 손실을 문서로 확인해.',timing:'수익이나 회복 시점을 단정하지 말고 현금 흐름과 지출 기한을 먼저 점검해.',choice:'두 선택의 비용·위험·유동성·최악의 경우를 같은 기준으로 비교해.',outcome:'금전 결과를 보장하는 카드는 없어. 예산과 위험 한도를 정하고 중요한 결정은 충분히 검토해.',open:'이번 달 수입과 지출, 꼭 필요한 비용을 적어 실제로 움직일 수 있는 범위를 확인해.'},
+  people:{why:'상대의 의도를 단정하지 말고 실제로 있었던 상황을 기준으로 확인 질문을 만들어 봐.',action:'비난보다 관찰한 사실과 네가 바라는 점을 한 번에 하나씩 전달해.',timing:'화가 큰 상태라면 대화를 미루고, 서로 차분히 이야기할 수 있는 시간을 정해.',choice:'관계를 이어갈지보다 서로 존중하는 방식으로 이어갈 수 있는지 살펴봐.',outcome:'상대의 반응은 네가 통제할 수 없어. 네가 지킬 경계와 받아들일 수 있는 행동을 먼저 정해.',open:'오해가 생긴 장면을 사실·감정·요청으로 나눠 정리해 봐.'},
+  general:{why:'걱정과 확인된 사실을 따로 적고, 아직 모르는 정보 하나를 찾아봐.',action:'지금 네가 통제할 수 있는 작은 행동을 하나 정해 실행해.',timing:'정확한 시기를 단정하기보다 준비 상태와 외부 조건을 확인해.',choice:'각 선택의 이점·부담·되돌릴 수 있는 정도를 비교해 봐.',outcome:'결과는 확정되어 있지 않아. 가능성을 높이는 행동과 대비할 대안을 함께 준비해.',open:'상황을 사실, 감정, 선택지 세 부분으로 나눠 적어봐.'}};
+ return actions[kind][intent];
+}
+function comboInterpretation(q,cards){
+ const kind=questionKind(q), intent=questionIntent(q);
+ const [a,b,c]=cards;
+ const sameSuit=a.theme&&a.theme===b.theme&&b.theme===c.theme;
+ const direction=cards.filter(x=>x.isReversed).length;
+ const bridge=sameSuit?`세 장 모두 ${a.theme}이라는 같은 영역을 강조해. 이 고민에서는 그 주제를 피하지 말고 구체적으로 다루는 게 핵심이야.`:`카드의 상징이 서로 다른 영역을 가리켜. 한 가지 이유만으로 설명하기보다 ${a.theme||'현재의 상황'}, ${b.theme||'숨은 변수'}, ${c.theme||'다음 선택'}을 함께 살펴보는 편이 자연스러워.`;
+ const movement= a.isReversed?`출발점의 ${a.meaning}에서 시작해 `:`출발점의 ${a.meaning}을 바탕으로 `;
+ const middle=b.isReversed?`중간에는 ${b.meaning}이(가) 걸림돌이나 재점검 지점으로 나타나고, `:`중간에는 ${b.meaning}이(가) 흐름을 움직이는 단서가 되고, `;
+ const ending=c.isReversed?`마지막 ${c.name}은 ${koParticle(c.meaning,"object")} 서두르지 말고 정리하라고 조언해.`:`마지막 ${c.name}은 ${koParticle(c.meaning,"object")} 현실적인 행동으로 연결하라고 말해.`;
+ const balance=direction===3?'역방향이 세 장이라 지금은 속도보다 원인 확인과 재정비가 우선인 흐름이야.':direction===0?'정방향이 세 장이라 활용할 수 있는 자원이 비교적 뚜렷한 조합이야. 다만 결과를 보장하지는 않아.':'정방향과 역방향이 섞여 있어. 가능한 부분은 살리고, 막히는 부분은 확인하는 식으로 접근하는 게 좋아.';
+ return `${bridge} ${movement}${middle}${ending} ${balance}`;
+}
+
+async function reveal(){
+ const cards=selected.map((n,i)=>{let c=shuffled[n-1],isReversed=Math.random()<.5;return {...c,isReversed,meaning:isReversed?c.rev:c.up,pos:["현재 상황","숨은 변수","다음 방향"][i]}});
+ lastReadingCards=cards;drawnCardIds=new Set(cards.map(c=>c.id));followupCardIds=new Set();
+ $("cards").innerHTML=cards.map(c=>`<article class="tarot"><div class="cardface ${c.isReversed?"reversed":""}">${catSvg(c.id)}</div><div class="position">${c.pos}</div><div class="cardname">${c.name}</div><div class="orientation">${c.isReversed?"역방향":"정방향"}</div><div class="meaning">${escapeHtml(c.meaning)}</div></article>`).join("");
+ const q=$("question").value.trim()||"지금 나에게 필요한 메시지";
+ const kind=questionKind(q),intent=questionIntent(q);
+ const up=cards.filter(c=>!c.isReversed).length;
+ const cardDetail=cards.map((c,i)=>`<div class="section"><div class="kicker">0${i+1} · ${c.pos}</div><h3>${escapeHtml(c.name)} <span style="font-size:11px;color:#999;font-weight:400">(${c.isReversed?"역방향":"정방향"})</span></h3><p class="lead">${escapeHtml(c.meaning)}</p><p>${escapeHtml(cardReadingText(q,c,i))}</p><div class="detailgrid"><div class="detailbox"><b>이 카드가 비추는 점</b><span>${escapeHtml(c.isReversed?`지금은 ${c.meaning}과 관련된 걸림돌을 확인하고, 성급한 결론을 미루는 편이 좋아.`:`${koParticle(c.meaning,"object")} 실제 상황에서 활용할 방법을 찾아봐. 작은 행동으로 확인하는 게 중요해.`)}</span></div><div class="detailbox"><b>생각해 볼 질문</b><span>${escapeHtml(["지금 확인된 사실은 무엇이고, 내 추측은 무엇일까?","내가 아직 확인하지 못한 조건이나 관점은 무엇일까?","내가 선택할 수 있는 다음 행동은 무엇이고, 그 결과를 어떻게 확인할까?"][i])}</span></div></div></div>`).join("");
+ $("reading").innerHTML=`
+ <div class="section"><div class="kicker">YOUR QUESTION</div><h3>질문의 핵심</h3><p class="lead">${escapeHtml(q)}</p><p>${escapeHtml(questionSpecificPrompt(q,kind,intent))}</p></div>
+ <div class="section"><div class="kicker">THE BIG PICTURE</div><h3>세 장의 전체 흐름</h3><p class="lead">${escapeHtml(comboInterpretation(q,cards))}</p><p>정방향 ${up}장 · 역방향 ${3-up}장. 방향은 좋고 나쁨의 점수가 아니라 카드 상징이 드러나는 방식을 읽는 단서야.</p></div>
+ ${cardDetail}
+ <div class="section"><div class="kicker">A SMALL GUIDE</div><h3>지금 해볼 수 있는 일</h3><div class="advice">${escapeHtml(practicalNextStep(q,cards))}</div></div>
+ <div class="section"><p class="disclaimer">타로는 미래나 다른 사람의 속마음을 확정적으로 알아내는 방법이 아니야. 이 해석은 질문과 카드 상징을 연결해 생각을 정리하기 위한 참고야.</p></div>`;
+ $("result").classList.remove("hidden");
+ $("questionScreen").classList.remove("active");
+ $("drawScreen").classList.remove("active");
+ $("resultScreen").classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ const revealButton = $("reveal");
+ revealButton.disabled = true;
+ revealButton.textContent = "AI가 카드를 해석하고 있어…";
+ const loading = document.createElement("div");
+ loading.className = "section";
+ loading.innerHTML = '<div class="kicker">MOON CAT TAROT · AI</div><h3>카드의 흐름을 읽고 있어</h3><p>질문과 세 장의 카드를 연결하고 있어. 잠시만 기다려 줘.</p>';
+ $("reading").appendChild(loading);
+ try {
+   const answer = await requestAiReading(q, cards, []);
+   showAiReading(q, answer);
+ } catch (error) {
+   loading.innerHTML = `<div class="kicker">AI 연결 확인 필요</div><h3>기본 리딩을 표시하고 있어</h3><p>${escapeHtml(error.message || "AI 연결에 실패했어.")}</p><p>Cloudflare Worker 코드가 배포되어 있는지, GEMINI_API_KEY가 설정되어 있는지 확인해 줘.</p>`;
+ } finally {
+   revealButton.disabled = false;
+   revealButton.textContent = "카드 공개하기";
+ }
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+// Cloudflare Worker endpoint for MOON CAT TAROT
+const TAROT_AI_URL = "https://lingering-dust-1c50moon-cat-tarot-ai.sk01020287653.workers.dev/";
+
+async function requestAiReading(question, cards, history = []) {
+  const response = await fetch(TAROT_AI_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question,
+      cards: cards.map(c => ({
+        name: c.name,
+        position: c.pos || "추가 카드",
+        orientation: c.isReversed ? "역방향" : "정방향",
+        isReversed: Boolean(c.isReversed),
+        meaning: c.meaning,
+        theme: c.theme || ""
+      })),
+      history
+    })
+  });
+  const raw = await response.text();
+  let data;
+  try { data = JSON.parse(raw); }
+  catch { throw new Error(`Worker가 JSON이 아닌 응답을 보냈어: ${raw.slice(0, 120)}`); }
+  if (!response.ok) throw new Error(data.error || `Worker 오류 (${response.status})`);
+  if (!data.answer) throw new Error(data.error || "AI 답변이 비어 있어.");
+  return data.answer;
+}
+
+function showAiReading(question, answer) {
+  $("reading").innerHTML = `
+    <div class="section"><div class="kicker">YOUR QUESTION</div><h3>질문의 핵심</h3><p class="lead">${escapeHtml(question)}</p></div>
+    <div class="section"><div class="kicker">MOON CAT TAROT · AI READING</div><h3>AI 종합 리딩</h3><p style="white-space:pre-wrap;line-height:2">${escapeHtml(String(answer))}</p></div>
+    <div class="section"><p class="disclaimer">타로는 미래나 다른 사람의 속마음을 확정적으로 알아내는 방법이 아니야. 이 해석은 카드 상징을 바탕으로 생각을 정리하기 위한 참고야.</p></div>`;
+}
+$("shuffle").onclick=()=>{shuffle();$("questionScreen").classList.remove("active");$("resultScreen").classList.remove("active");$("drawScreen").classList.add("active");window.scrollTo({top:0,behavior:"smooth"});};
+$("backToQuestion").onclick=()=>{$("drawScreen").classList.remove("active");$("questionScreen").classList.add("active");window.scrollTo({top:0,behavior:"smooth"});};
+$("reveal").onclick=reveal;
+
+async function askFollowup(){
+  const input=$("followupQuestion");
+  const question=input.value.trim();
+  if(!question){input.focus();input.placeholder="궁금한 점을 먼저 적어줘!";return;}
+  if(!lastReadingCards.length){input.focus();return;}
+  const available=shuffled.filter(c=>!drawnCardIds.has(c.id)&&!followupCardIds.has(c.id));
+  if(!available.length){input.value="";input.placeholder="남은 카드가 없어. 새 리딩을 시작해 줘.";return;}
+  const card=available[Math.floor(Math.random()*available.length)];
+  const reversed=Math.random()<.5;
+  const drawn={...card,isReversed:reversed,meaning:reversed?card.rev:card.up};
+  followupCardIds.add(card.id);
+  const previousNames=lastReadingCards.map(c=>c.name).join(" · ");
+  const priorSummary=lastReadingCards.map(c=>`${c.name}(${c.isReversed?"역방향":"정방향"}: ${c.meaning})`).join(" → ");
+  const followText=cardReadingText(question,drawn,2);
+  const entry=document.createElement("div");
+  entry.className="followup-entry";
+  entry.innerHTML=`<div class="followup-q">추가 질문 · ${escapeHtml(question)}</div>
+    <div class="followup-card"><b>${escapeHtml(card.name)} · ${reversed?"역방향":"정방향"}</b><br>
+    카드의 핵심: ${escapeHtml(drawn.meaning)}<br><br>AI가 앞선 카드와 새 카드를 함께 해석하고 있어…</div>`;
+  $("followupHistory").prepend(entry);
+  try {
+    const answer = await requestAiReading(question, [...lastReadingCards, {...drawn, pos:"추가 카드"}], [{question:"이전 카드 흐름", summary:priorSummary, cardNames:previousNames}]);
+    const answerBox = document.createElement("div");
+    answerBox.className = "followup-card";
+    answerBox.style.whiteSpace = "pre-wrap";
+    answerBox.style.lineHeight = "2";
+    answerBox.textContent = answer;
+    entry.appendChild(answerBox);
+  } catch (error) {
+    const errorBox = document.createElement("div");
+    errorBox.className = "followup-card";
+    errorBox.textContent = `AI 연결에 실패했어: ${error.message}. 기존 해석: ${followText}`;
+    entry.appendChild(errorBox);
+  }
+  drawnCardIds.add(card.id);
+  input.value="";
+  input.placeholder="또 궁금한 점이 있다면 적어봐.";
+  entry.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+$("askFollowup").addEventListener("click",askFollowup);
+$("followupQuestion").addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter") askFollowup();
+});
+
+$("again").onclick=()=>{drawnCardIds=new Set();followupCardIds=new Set();lastReadingCards=[];$("followupHistory").innerHTML="";$("followupQuestion").value="";$("spread").style.display="none";$("result").classList.add("hidden");$("resultScreen").classList.remove("active");$("drawScreen").classList.remove("active");$("questionScreen").classList.add("active");$("question").focus();window.scrollTo({top:0,behavior:"smooth"});};
+
+// Original, softly plucked music-box ambience. Browsers require a user gesture to start audio.
+let musicContext = null;
+let musicTimer = null;
+let musicStep = 0;
+let musicOn = false;
+const musicNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.00, 783.99,
+                    523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33];
+
+function playMusicNote(freq, when, duration, volume, type="sine") {
+  const osc = musicContext.createOscillator();
+  const gain = musicContext.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, when);
+  gain.gain.setValueAtTime(0.0001, when);
+  gain.gain.exponentialRampToValueAtTime(volume, when + 0.035);
+  gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+  osc.connect(gain);
+  gain.connect(musicContext.destination);
+  osc.start(when);
+  osc.stop(when + duration + 0.04);
+}
+
+function scheduleMusicNote() {
+  if (!musicOn || !musicContext) return;
+  const now = musicContext.currentTime;
+  const freq = musicNotes[musicStep % musicNotes.length];
+  playMusicNote(freq, now, 1.15, 0.055, "sine");
+  // A very quiet lower note gives the melody a warm, dreamy bed.
+  if (musicStep % 4 === 0) {
+    const bass = [130.81, 146.83, 110.00, 123.47][Math.floor(musicStep / 4) % 4];
+    playMusicNote(bass, now, 2.7, 0.018, "triangle");
+  }
+  musicStep++;
+  musicTimer = window.setTimeout(scheduleMusicNote, 720);
+}
+
+async function toggleMusic() {
+  const button = $("musicToggle");
+  if (!musicOn) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      button.textContent = "음악을 지원하지 않는 브라우저";
+      button.disabled = true;
+      return;
+    }
+    if (!musicContext) musicContext = new AudioCtx();
+    if (musicContext.state === "suspended") await musicContext.resume();
+    musicOn = true;
+    button.textContent = "♫ 음악 끄기";
+    button.setAttribute("aria-pressed", "true");
+    scheduleMusicNote();
+  } else {
+    musicOn = false;
+    window.clearTimeout(musicTimer);
+    button.textContent = "♫ 음악 켜기";
+    button.setAttribute("aria-pressed", "false");
+  }
+}
+$("musicToggle").addEventListener("click", toggleMusic);
+
+</script>
+</body></html>
+
+==================== FILE: .github/workflows/android.yml ====================
+name: Build MOON CAT TAROT APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install dependencies
+        run: npm install
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync web app
+        run: npx cap sync android
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MOON-CAT-TAROT-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
